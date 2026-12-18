@@ -1,0 +1,31 @@
+name: SIS checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell scripts
+        run: shellcheck -x -P scripts scripts/*.sh
+      - name: Build and run PostgreSQL tests
+        run: |
+          umask 077
+          sed "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 32)/" .env.example > .env
+          scripts/start.sh
+          docker exec -e SIS_INTEGRATION=1 sis-app integration
+      - name: Verify repeated startup and persistence
+        run: |
+          set -euo pipefail
+          printf 'add\n42\nAna\nSmith\nCS\nana@example.org\nquit\n' | docker exec -i sis-app sis
+          scripts/start.sh
+          scripts/status.sh
+          printf 'list\nquit\n' | docker exec -i sis-app sis | grep -F '42 | Ana | Smith'
+          scripts/stop.sh
+          scripts/start.sh
+          printf 'list\nquit\n' | docker exec -i sis-app sis | grep -F '42 | Ana | Smith'
+      - name: Remove disposable CI data
+        if: always()
+        run: scripts/reset.sh --delete-data
