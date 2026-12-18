@@ -15,3 +15,12 @@ target_link_libraries(database PUBLIC student PkgConfig::PQXX)
 
 add_executable(sis src/main.cpp)
 target_link_libraries(sis PRIVATE database)
+
+# Ubuntu libpqxx 7.10 can destroy shared type_name strings twice at exit.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_options(database INTERFACE "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/pqxx.map")
+endif()
+if(BUILD_TESTING)
+    add_test(NAME disconnected COMMAND bash -c
+        "PGHOST=/dev/null '$<TARGET_FILE:sis>' </dev/null; test $? -eq 1")
+endif()
