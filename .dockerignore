@@ -1,0 +1,9 @@
+**
+!src/
+!src/**
+!include/
+!include/**
+!tests/
+!tests/**
+!CMakeLists.txt
+!pqxx.map
