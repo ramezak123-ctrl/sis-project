@@ -10,12 +10,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check shell scripts
         run: shellcheck scripts/*.sh
+      - run: shellcheck sis tests/cli.sh
       - name: Build and run PostgreSQL tests
         run: |
           umask 077
           sed "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 32)/" .env.example > .env
           scripts/start.sh
           docker exec -e SIS_INTEGRATION=1 sis-app integration
+          bash tests/cli.sh
       - name: Verify repeated startup and persistence
         run: |
           set -euo pipefail

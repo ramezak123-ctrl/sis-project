@@ -7,4 +7,4 @@ struct Student {
 };
 
 int parse_id(const std::string& text);
-void validate(const Student& student);
+void validate(const Student& student, bool partial = false);

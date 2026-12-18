@@ -14,7 +14,7 @@ scripts/start.sh
 scripts/start.sh
 scripts/status.sh
 docker exec -e SIS_INTEGRATION=1 sis-app integration
-docker exec -it sis-app sis
+./sis
 ```
 
 Use simple KEY=value lines without quotes or spaces around the equals sign. Keep .env private. Changing the file does not rotate an initialized database password. Restore matching settings if authentication fails. Docker administrators can inspect container environment variables.
@@ -31,4 +31,4 @@ cmake --build build -j2
 ctest --test-dir build --output-on-failure
 ```
 
-The native suite skips postgres_crud. Run PostgreSQL only in Docker using scripts/start.sh. Run the live test with docker exec -e SIS_INTEGRATION=1 sis-app integration and the CLI with docker exec -it sis-app sis. No host PostgreSQL installation or published database port is required.
+The native suite skips postgres_crud. Run PostgreSQL only in Docker using scripts/start.sh. Run the live test with docker exec -e SIS_INTEGRATION=1 sis-app integration and the CLI with ./sis. No host PostgreSQL installation or published database port is required.

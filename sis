@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if (( $# )); then
+    exec docker exec sis-app sis "$@"
+elif [[ -t 0 && -t 1 ]]; then
+    exec docker exec -it sis-app sis
+else
+    exec docker exec -i sis-app sis
+fi

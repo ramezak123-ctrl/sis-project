@@ -1,6 +1,26 @@
 # Operator manual
 
-Run scripts/start.sh, then docker exec -it sis-app sis. Enter one lowercase command at the prompt.
+Run `./scripts/start.sh` from the project root after changing source code. This rebuilds the image and replaces the app container while keeping the database.
+
+## One command per invocation
+
+Use an unused ID and email for this example. The final command immediately deletes the example record.
+
+```bash
+./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@example.com
+./sis list
+./sis update --id 1001 --dept "Computer Science"
+./sis list
+./sis delete --id 1001
+```
+
+The launcher forwards arguments to `docker exec sis-app sis`. For example, `docker exec sis-app sis list` and `./sis list` are equivalent. Use `./sis --help` for syntax.
+
+Supply each option once in any order. Quote values containing spaces. Both --dept and --department refer to the same field. Add requires all five fields. Update requires an ID and at least one changed field. Omitted fields retain their values. Delete requires only an ID and skips confirmation. Results go to stdout and logs to stderr. The command returns 0 on success, 2 for invalid arguments and 1 for a missing record or database failure. Docker may return its own errors.
+
+## Interactive menu
+
+Run `./sis` without arguments. Enter one lowercase command at the prompt.
 
 | Command | Result |
 |---|---|
