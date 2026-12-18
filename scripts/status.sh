@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "$0")/common.sh"
+# shellcheck source=scripts/common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 docker ps -a --filter "label=$owner" --format 'table {{.Names}}\t{{.Status}}'
 docker network ls --filter "label=$owner"
 docker volume ls --filter "label=$owner"
