@@ -29,3 +29,20 @@ std::vector<Student> Database::list() {
     tx.commit();
     return students;
 }
+
+bool Database::update(const Student& s) {
+    validate(s);
+    pqxx::work tx(connection);
+    auto result = tx.exec_params("UPDATE students SET name=$2,surname=$3,department=$4,"
+                                 "email=$5 WHERE id=$1", s.id,s.name,s.surname,s.department,s.email);
+    tx.commit();
+    return result.affected_rows() == 1;
+}
+
+bool Database::remove(int id) {
+    if (id <= 0) throw std::invalid_argument("Invalid ID.");
+    pqxx::work tx(connection);
+    auto result = tx.exec_params("DELETE FROM students WHERE id=$1", id);
+    tx.commit();
+    return result.affected_rows() == 1;
+}
