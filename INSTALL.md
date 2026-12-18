@@ -23,7 +23,7 @@ The first build downloads Ubuntu packages and postgres:latest. The volume mounts
 
 ## Native build
 
-On Ubuntu 26.04 install g++, cmake, pkg-config, libpqxx-dev (7.10) and shellcheck. Run these commands with CMake 3.20 or newer.
+On Ubuntu 26.04 install g++, make, cmake, pkg-config, libpqxx-dev (7.10) and shellcheck. Run these commands with CMake 3.20 or newer.
 
 ```bash
 cmake -S . -B build
