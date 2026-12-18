@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 trap 'echo "Operation failed at line $LINENO." >&2' ERR
 trap 'exit 130' INT TERM
-image=ramezakkila/sis-project-app
+export image=ramezakkila/sis-project-app
 owner=org.sis.project=ramezak123-ctrl
 
 owned() {
