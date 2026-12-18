@@ -35,3 +35,26 @@ void run(Database& db, const std::string& command) {
         std::cout << (db.update(s) ? "Updated." : "ID not found.") << '\n';
     }
 }
+
+int main() {
+    try {
+        Database db;
+        while (std::cin) {
+            auto command = ask("sis [add/list/update/delete/quit]> ");
+            if (!std::cin || command == "quit") break;
+            try {
+                run(db, command);
+                std::clog << "[info] " << command << " handled\n";
+            } catch (const std::invalid_argument& error) {
+                std::cerr << "[warning] " << error.what() << '\n';
+            } catch (const pqxx::unique_violation&) {
+                std::cerr << "[warning] ID or email already exists.\n";
+            } catch (const pqxx::sql_error&) {
+                std::cerr << "[error] SQL operation failed.\n";
+            }
+        }
+    } catch (const std::exception&) {
+        std::cerr << "[error] Database unavailable or initialization failed.\n";
+        return 1;
+    }
+}

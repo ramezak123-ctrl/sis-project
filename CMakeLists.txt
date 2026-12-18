@@ -12,3 +12,6 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(PQXX REQUIRED IMPORTED_TARGET libpqxx>=7.10)
 add_library(database src/database.cpp)
 target_link_libraries(database PUBLIC student PkgConfig::PQXX)
+
+add_executable(sis src/main.cpp)
+target_link_libraries(sis PRIVATE database)
