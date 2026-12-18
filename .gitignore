@@ -1,0 +1,10 @@
+.sis-git/
+git-local
+.agents/
+.aws/
+.codex/
+*.bundle
+.env*
+!.env.example
+build*/
+*.log
