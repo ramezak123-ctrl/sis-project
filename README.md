@@ -29,3 +29,9 @@ See the [manual](MANUAL.md) for deletion and exit codes. CI runs tests/cli.sh ag
 The app container runs an idle process between interactive sessions. Each docker exec opens a separate CLI process. The database is reachable by container name on an internal bridge with no host port. A named volume outlives the containers. Only one interactive session should be active during a restart because start replaces the app container.
 
 This course prototype uses the database initialization role for the application. Restrict Docker access and use a separate least-privilege role before handling real records. No authentication, backup system or audit trail is included.
+
+## Docker Hub
+
+Public image: https://hub.docker.com/r/ramezakkila/sis-project-app
+
+Tags: v1.0 and latest.
