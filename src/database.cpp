@@ -31,10 +31,15 @@ std::vector<Student> Database::list() {
 }
 
 bool Database::update(const Student& s) {
-    validate(s);
+    validate(s, true);
     pqxx::work tx(connection);
-    auto result = tx.exec("UPDATE students SET name=$2,surname=$3,department=$4,"
-                                 "email=$5 WHERE id=$1", pqxx::params{s.id,s.name,s.surname,s.department,s.email});
+    // Empty strings represent omitted options. Keep those columns unchanged.
+    auto result = tx.exec(
+        "UPDATE students SET name=COALESCE(NULLIF($2,''),name),"
+        "surname=COALESCE(NULLIF($3,''),surname),"
+        "department=COALESCE(NULLIF($4,''),department),"
+        "email=COALESCE(NULLIF($5,''),email) WHERE id=$1",
+        pqxx::params{s.id, s.name, s.surname, s.department, s.email});
     tx.commit();
     return result.affected_rows() == 1;
 }
