@@ -1,0 +1,17 @@
+**
+!src/
+!src/**
+!include/
+!include/**
+!tests/
+!tests/**
+!CMakeLists.txt
+!pqxx.map
+
+# Apply these exclusions even inside allowed source trees.
+**/build*
+**/cmake-build-*
+**/CMakeFiles
+**/CMakeCache.txt
+**/.env
+**/.env.*

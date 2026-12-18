@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Student Information System</title>
+<style>
+html{scroll-snap-type:y mandatory;background:#10253b;color:#eef6ff;font:clamp(18px,2.5vw,44px)/1.45 system-ui}
+section{box-sizing:border-box;min-height:100vh;padding:10vh 10vw;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}
+small{color:#72dfc7;letter-spacing:.1em}h1{font-size:2em;line-height:1.1;margin:.5em 0}p{max-width:38em}b{color:#72dfc7}
+@media print{html{color:black;background:white;font-size:20pt}section{break-after:page}small,b{color:#12645e}}
+</style>
+<section><small>01 / SYSTEM PROGRAMMING</small><h1>Student Information System</h1><p>How does a terminal command become a durable student record?</p><b>C++17 · libpqxx · PostgreSQL</b></section>
+<section><small>02 / INPUT</small><h1>One ID, four editable fields</h1><p>42 · Ana · O’Neil · Computer Science · ana@example.org</p><p>Read whole lines, validate the ID and reject blank fields before opening a write transaction.</p></section>
+<section><small>03 / ARCHITECTURE</small><h1>Where does the data live?</h1><p>Terminal → sis-app → sis-db → <b>sis-data</b></p><p>The internal bridge connects the containers. The named volume keeps records after shutdown.</p></section>
+<section><small>04 / TRANSACTIONS</small><h1>What if an email is taken?</h1><p>Try changing both the department and email. A uniqueness violation raises an exception. The transaction rolls back and the original department survives.</p></section>
+<section><small>05 / VERIFICATION</small><h1>Test the failure paths</h1><p>Check malformed IDs, missing connections and duplicate emails. Start twice, then stop and restart with a saved record.</p><b>Show actual test output and identify skipped checks.</b></section>
+<section><small>06 / DEMONSTRATION</small><h1>Follow student 42</h1><p>Add → list → update → restart → list → delete</p><p>Before real deployment, separate database privileges and add access controls and backups.</p></section>
+</html>
