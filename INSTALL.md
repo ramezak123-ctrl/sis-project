@@ -9,7 +9,7 @@ if [ ! -e .env ]; then
   (umask 077
    sed "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 32)/" .env.example > .env)
 fi
-shellcheck -x -P scripts scripts/*.sh
+shellcheck scripts/*.sh
 scripts/start.sh
 scripts/start.sh
 scripts/status.sh
@@ -31,4 +31,4 @@ cmake --build build -j2
 ctest --test-dir build --output-on-failure
 ```
 
-The default suite skips postgres_crud. For a separate local PostgreSQL test database configure PGHOST, PGUSER, PGDATABASE and a private libpq password file. The role must be able to create a schema. Run SIS_INTEGRATION=1 ctest --test-dir build -R postgres_crud --output-on-failure. Run ./build/sis with the same connection settings for the CLI. The Docker database has no exposed port.
+The native suite skips postgres_crud. Run PostgreSQL only in Docker using scripts/start.sh. Run the live test with docker exec -e SIS_INTEGRATION=1 sis-app integration and the CLI with docker exec -it sis-app sis. No host PostgreSQL installation or published database port is required.

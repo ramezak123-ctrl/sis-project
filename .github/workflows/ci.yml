@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check shell scripts
-        run: shellcheck -x -P scripts scripts/*.sh
+        run: shellcheck scripts/*.sh
       - name: Build and run PostgreSQL tests
         run: |
           umask 077
