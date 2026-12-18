@@ -7,3 +7,8 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 add_library(student src/student.cpp)
 target_include_directories(student PUBLIC include)
 include(CTest)
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(PQXX REQUIRED IMPORTED_TARGET libpqxx)
+add_library(database src/database.cpp)
+target_link_libraries(database PUBLIC student PkgConfig::PQXX)
